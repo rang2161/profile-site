@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이어랑 개발자 프로필</title>
+<meta name="claude:search" content="개발자 한 사람의 프로필 홈페이지. 보랏빛 먹색 바탕에 퍼플·골드·틸 글로우가 숨 쉬는 코스믹 다크 무드로, 겹쳐 놓은 사이트 캡처와 흐르는 작업 화면 띠, 기획·설계·개발·운영 카드, 차오르는 경력 연표, 회사별 경력 기술, 작업한 사이트와 이전 프로젝트 캡처·바로가기, AI로 개발하는 방식, 연락처를 한 페이지에 담은 이력서·포트폴리오.">
+<meta name="description" content="백엔드·풀스택 개발자 이어랑의 경력과 작업한 사이트">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Gothic+A1:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --bg:#07070b;--panel:#0e0d16;--surface:rgba(255,255,255,.05);--raise:rgba(255,255,255,.085);
+  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.17);
+  --text:#f5f2ff;--dim:#b6b0c6;--mute:#837e93;
+  --purple:#8e63ff;--lilac:#b898ff;--gold:#d5a75f;--teal:#53d7c5;
+  --sans:"Gothic A1","Archivo",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --display:"Archivo","Gothic A1",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font:16px/1.7 var(--sans);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(circle at 78% 8%,rgba(142,99,255,.14),transparent 32%),radial-gradient(circle at 6% 46%,rgba(83,215,197,.07),transparent 28%),var(--bg);background-attachment:fixed}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--lilac);outline-offset:3px;border-radius:6px}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,48px);font-weight:700;margin-bottom:28px}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 12px}
+ul{margin:0;padding-left:1.1em}
+li{margin-bottom:6px}
+li::marker{color:var(--purple)}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px);position:relative}
+.wrap{max-width:1200px;margin:0 auto}
+.small{font-size:14.5px;color:var(--dim)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lilac);margin-bottom:16px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.grad{background:linear-gradient(180deg,#fff 0%,#fff 20%,var(--lilac) 62%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:26px;min-height:72px;overflow-x:auto;scrollbar-width:none}
+nav b{font:800 17px var(--display);letter-spacing:-.02em;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:10px}
+nav b::before{content:"";width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--lilac),var(--purple));box-shadow:0 0 18px rgba(142,99,255,.6)}
+nav a{font:500 12.5px var(--mono);letter-spacing:.04em;color:var(--dim);text-decoration:none;white-space:nowrap;padding:10px 0;transition:color .2s}
+nav a:hover{color:var(--lilac)}
+nav a.on{color:var(--text)}
+
+.hero{overflow:hidden;padding:clamp(56px,8vw,120px) max(5vw,16px) clamp(64px,8vw,112px);border-bottom:1px solid var(--line);
+  background:radial-gradient(circle at 82% 14%,rgba(124,92,255,.16),transparent 42%),radial-gradient(circle at 18% 84%,rgba(80,200,220,.08),transparent 38%),#05060d}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,64px);align-items:center}
+.glow{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:breathe 10s ease-in-out infinite}
+.g1{width:min(420px,34vw);aspect-ratio:1;top:6%;right:8%;background:radial-gradient(circle,rgba(124,92,255,.35),transparent 68%)}
+.g2{width:min(320px,26vw);aspect-ratio:1;bottom:4%;left:34%;background:radial-gradient(circle,rgba(80,210,230,.18),transparent 70%);animation-duration:12s;animation-delay:-4s}
+.g3{width:min(240px,20vw);aspect-ratio:1;top:40%;right:30%;background:radial-gradient(circle,rgba(213,167,95,.14),transparent 72%);animation-duration:9s;animation-delay:-2s}
+@keyframes breathe{0%,100%{opacity:.5;transform:scale(.96)}50%{opacity:.85;transform:scale(1.06)}}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--surface);font:500 12px var(--mono);letter-spacing:.04em;color:var(--dim)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.hero h1{font-size:clamp(64px,10vw,128px);font-weight:800;line-height:1;margin:22px 0 10px;letter-spacing:-.04em}
+.role{font:600 clamp(16px,1.6vw,19px) var(--display);color:var(--text);margin-bottom:18px}
+.role em{font-style:normal;color:var(--lilac)}
+.lead{font-size:clamp(15px,1.4vw,17px);color:var(--dim);max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);font:600 13.5px var(--mono);letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);background:var(--raise)}
+.btn.main{background:#fff;border-color:transparent;color:#0b0910;font-weight:700}
+.btn.main:hover{background:#e8e3f2;box-shadow:0 10px 30px -6px rgba(184,152,255,.55)}
+.btn.main::after{content:"→";transition:translate .2s}.btn.main:hover::after{translate:4px 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.facts div{padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(142,99,255,.10),rgba(255,255,255,.015))}
+.facts strong{display:block;white-space:nowrap;font:800 clamp(30px,3.8vw,44px)/1.05 var(--display);letter-spacing:-.03em;background:linear-gradient(135deg,#fff,var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.facts span{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--mute)}
+
+.shot{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#0c0b12;border:1px solid var(--line2);aspect-ratio:16/10;box-shadow:0 30px 60px -24px rgba(0,0,0,.8)}
+.shot img{position:absolute;inset:34px 0 0;width:100%;height:calc(100% - 34px);object-fit:cover;object-position:top;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.bar{height:34px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 12px}
+.bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.bar em{font:400 11.5px var(--mono);color:var(--mute);margin-left:10px;background:rgba(255,255,255,.05);border-radius:999px;padding:3px 12px;flex:1;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock{position:absolute;inset:34px 0 0;padding:6%;display:grid;grid-template-rows:auto 1fr;gap:6%}
+.mock .top{height:22%;min-height:28px;border-radius:8px;background:linear-gradient(120deg,var(--purple),var(--teal))}
+.mock .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4%}
+.mock .grid span{border-radius:6px;background:linear-gradient(180deg,rgba(142,99,255,.5),transparent)}
+.mock p{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:12px var(--mono);color:var(--mute);margin:0}
+
+.stack{position:relative;aspect-ratio:16/13;perspective:1400px}
+.stack .shot{position:absolute;width:80%;transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.stack .s1{top:0;right:0;transform:rotate(5deg);opacity:.8}
+.stack .s2{top:16%;left:0;transform:rotate(-6deg);opacity:.92}
+.stack .s3{bottom:0;left:12%;box-shadow:0 40px 80px -20px rgba(124,92,255,.55),0 0 0 1px rgba(184,152,255,.25)}
+.stack:hover .s1{transform:rotate(9deg) translate(5%,-5%)}
+.stack:hover .s2{transform:rotate(-10deg) translate(-5%,0)}
+.stack:hover .s3{transform:translateY(3%) scale(1.02)}
+@keyframes float{50%{translate:0 -12px}}
+.stack .s3{animation:float 6s ease-in-out infinite}
+.stack .s1{animation:float 7s ease-in-out -2s infinite}
+
+.reel{overflow:hidden;padding:22px 0;border-bottom:1px solid var(--line);background:#05060d;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.reel .track{display:flex;gap:18px;width:max-content;animation:roll 60s linear infinite}
+.reel:hover .track{animation-play-state:paused}
+.reel figure{margin:0;width:260px;flex:none}
+.reel img{width:260px;height:150px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);filter:saturate(.85) brightness(.85);transition:filter .3s}
+.reel figure:hover img{filter:none}
+.reel figcaption{font:500 11.5px var(--mono);letter-spacing:.04em;color:var(--mute);margin-top:8px}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+.panel{position:relative;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(142,99,255,.08),rgba(255,255,255,.015));overflow:hidden;transition:transform .3s,border-color .3s}
+.panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(142,99,255,.16),transparent 60%)}
+.panel:hover{border-color:rgba(184,152,255,.35)}
+.panel:hover::before{opacity:1}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:f}
+.flow .panel{padding:26px 24px 18px}
+.flow strong{display:flex;align-items:center;gap:12px;font:700 22px var(--display);margin-bottom:14px}
+.flow strong::before{counter-increment:f;content:"0" counter(f);font:600 12px var(--mono);color:var(--lilac);padding:5px 9px;border:1px solid rgba(184,152,255,.35);border-radius:999px;background:rgba(142,99,255,.12)}
+.flow div:last-child strong::before{color:var(--gold);border-color:rgba(213,167,95,.4);background:rgba(213,167,95,.1)}
+.flow ul{font-size:14.5px;color:var(--dim)}
+.flow .panel:hover{transform:translateY(-4px)}
+
+.rows{display:grid;gap:12px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;align-items:center}
+.row b{font:600 14.5px var(--display)}
+.row .track{position:relative;height:30px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px}
+.row .track span{position:absolute;top:3px;bottom:3px;border-radius:999px;color:#0b0910;font:700 11.5px var(--mono);padding:0 12px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;background:linear-gradient(90deg,#6ee7d7,var(--teal));transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.row .track .now{background:linear-gradient(90deg,var(--purple),var(--lilac));color:#fff;box-shadow:0 0 22px rgba(142,99,255,.55)}
+.rows.in .track span{transform:scaleX(1)}
+.rows.in .row:nth-child(2) .track span{transition-delay:.15s}.rows.in .row:nth-child(3) .track span{transition-delay:.3s}
+.axis{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;font:12px var(--mono);color:var(--mute)}
+.axis div{display:flex;justify-content:space-between;padding:0 4px}
+
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(18px,3vw,48px);padding:clamp(24px,3vw,36px);margin-top:20px}
+.job .when{font:500 12.5px var(--mono);color:var(--mute)}
+.job h3{font-size:clamp(26px,3vw,32px);font-weight:800;margin:8px 0 6px}
+.job .pos{font-weight:700;color:var(--lilac);margin-bottom:10px}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.groups h4{margin:0 0 8px;font:600 12px var(--mono);letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
+.groups ul{font-size:14.5px;color:var(--dim)}
+.pre{padding-top:24px;font-size:14.5px;color:var(--mute)}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cards .panel{padding:16px 16px 24px}
+.cards .shot,.olds .shot{border-radius:14px}
+.cards h3{margin:20px 6px 6px;font-size:22px}
+.cards p,.cards .tag,.cards .go{margin-left:6px;margin-right:6px}
+.cards p{font-size:14.5px;color:var(--dim)}
+.cards .panel:hover,.olds .panel:hover{transform:translateY(-6px)}
+.cards .panel:hover .shot img,.olds .panel:hover .shot img{transform:scale(1.05)}
+.tag{display:inline-block;font:500 12px var(--mono);color:var(--lilac);margin-bottom:8px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:40px;font:600 13px var(--mono);text-decoration:none;color:var(--text);border-bottom:1px solid var(--line2);transition:color .2s,border-color .2s,gap .2s}
+.go::after{content:"↗"}
+.go:hover{color:var(--lilac);border-color:var(--lilac);gap:12px}
+
+.list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
+.list>div{padding:22px 20px}
+.list h4{margin:6px 0 8px;font-size:17px;font-weight:700}
+.list p{font-size:14px;color:var(--dim);margin:0}
+.list span{display:block;font:600 11.5px var(--mono);color:var(--gold);letter-spacing:.04em}
+.list>div:hover{transform:translateY(-4px)}
+
+.olds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.olds .panel{padding:14px 14px 20px}
+.olds h3{font-size:17px;margin:16px 6px 6px}
+.olds p{font-size:14px;color:var(--dim);margin:0 6px}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px;counter-reset:s}
+.steps .panel{padding:26px 24px;color:var(--dim);font-size:15px}
+.steps strong{display:block;font:700 19px var(--display);color:var(--text);margin-bottom:10px}
+.steps strong::before{counter-increment:s;content:"STEP 0" counter(s);display:block;font:600 11.5px var(--mono);letter-spacing:.1em;color:var(--lilac);margin-bottom:12px}
+.ai-stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,3vw,36px)}
+.big{font:800 clamp(56px,8vw,96px)/1 var(--display);letter-spacing:-.04em}
+.ai-stat p{font-size:clamp(16px,1.6vw,19px);color:var(--text);margin:0}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.two>.panel{padding:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:6px 13px;font:500 12.5px var(--mono);transition:background .2s,border-color .2s,color .2s,transform .2s}
+.chips span:hover{background:rgba(142,99,255,.22);border-color:var(--lilac);transform:translateY(-2px)}
+
+footer{border-top:1px solid var(--line);overflow:hidden;background:radial-gradient(60% 120% at 50% 100%,rgba(142,99,255,.22),transparent 70%),#05060d}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:end}
+footer h2{font-size:clamp(44px,7vw,88px);font-weight:800;margin-bottom:14px}
+.mail{font:600 clamp(18px,2.4vw,26px) var(--mono);text-decoration:none;border-bottom:1px solid var(--line2);transition:color .2s,border-color .2s}
+.mail:hover{color:var(--lilac);border-color:var(--lilac)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.intro>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.intro>*:nth-child(2){animation-delay:.08s}.intro>*:nth-child(3){animation-delay:.16s}.intro>*:nth-child(4){animation-delay:.24s}.intro>*:nth-child(5){animation-delay:.32s}.intro>*:nth-child(6){animation-delay:.4s}
+
+@media(max-width:960px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+  .hero .wrap,.job,.cards,.two,.ai-stat{grid-template-columns:minmax(0,1fr)}
+  .groups,.steps,.olds{grid-template-columns:minmax(0,1fr)}
+  .row,.axis{grid-template-columns:6.5em minmax(0,1fr)}
+  .stack{max-width:560px}
+}
+@media(max-width:640px){nav a{display:none}nav a[href="#contact"]{display:inline-flex;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--text)}}
+@media(max-width:520px){.flow,.list{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.row .track span{transform:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>이어랑</b>
+  <a href="#flow">일하는 범위</a>
+  <a href="#career">개발 경력</a>
+  <a href="#sites">작업한 사이트</a>
+  <a href="#before">이전 프로젝트</a>
+  <a href="#ai">AI 개발</a>
+  <a href="#contact">연락처</a>
+</div></nav>
+
+<header class="hero"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="wrap">
+  <div class="intro">
+    <div class="badge">무비블록 프로젝트 리더 · 2022 ~ 현재</div>
+    <h1 class="grad">이어랑</h1>
+    <div class="role">백엔드·풀스택 개발자 <em>/ 기획부터 운영까지</em></div>
+    <p class="lead">도서관 통합 시스템과 보안 관리 포털을 거쳐, 지금은 블록체인 기반 글로벌 단편영화 플랫폼 무비블록의 서버와 웹, 앱, 재단 사이트를 맡고 있습니다. 서비스 기획부터 설계, 개발, 운영까지 한 흐름으로 맡고, 요즘은 Claude Code와 함께 개발합니다.</p>
+    <div class="cta"><a class="btn main" href="#sites">작업한 사이트 보기</a><a class="btn" href="#career">개발 경력 보기</a></div>
+    <div class="facts">
+      <div><strong data-n="11" data-s="년">11년</strong><span>개발 경력</span></div>
+      <div><strong data-n="100" data-s="+">100+</strong><span>도서관 고객사 납품</span></div>
+      <div><strong data-n="4" data-s="개">4개</strong><span>직접 맡은 영역 (서버·웹·앱·재단)</span></div>
+    </div>
+  </div>
+  <div class="stack" aria-label="작업한 사이트 화면">
+    <figure class="shot s1"><div class="bar"><i></i><i></i><i></i><em>moviebloc.io</em></div><img src="images/moviebloc-io.jpg" alt="무비블록 재단 사이트 화면"></figure>
+    <figure class="shot s2"><div class="bar"><i></i><i></i><i></i><em>moviebloc.com · 영화제</em></div><img src="images/festival.jpg" alt="무비블록 영화제 페이지 화면"></figure>
+    <figure class="shot s3"><div class="bar"><i></i><i></i><i></i><em>www.moviebloc.com</em></div><img src="images/moviebloc.jpg" alt="무비블록 홈 화면"></figure>
+  </div>
+</div></header>
+
+<div class="reel" aria-hidden="true"><div class="track"><figure><img src="images/moviebloc.jpg" alt=""><figcaption>무비블록</figcaption></figure><figure><img src="images/festival.jpg" alt=""><figcaption>온라인 영화제</figcaption></figure><figure><img src="images/moviebloc-io.jpg" alt=""><figcaption>재단 사이트</figcaption></figure><figure><img src="images/ulibrary.jpg" alt=""><figcaption>전자도서관</figcaption></figure><figure><img src="images/customs-portal.jpg" alt=""><figcaption>관세청 보안포털</figcaption></figure><figure><img src="images/ice-dashboard.jpg" alt=""><figcaption>ICE 콘솔</figcaption></figure><figure><img src="images/pos-console.jpg" alt=""><figcaption>POS 콘솔</figcaption></figure><figure><img src="images/moviebloc.jpg" alt=""><figcaption>무비블록</figcaption></figure><figure><img src="images/festival.jpg" alt=""><figcaption>온라인 영화제</figcaption></figure><figure><img src="images/moviebloc-io.jpg" alt=""><figcaption>재단 사이트</figcaption></figure><figure><img src="images/ulibrary.jpg" alt=""><figcaption>전자도서관</figcaption></figure><figure><img src="images/customs-portal.jpg" alt=""><figcaption>관세청 보안포털</figcaption></figure><figure><img src="images/ice-dashboard.jpg" alt=""><figcaption>ICE 콘솔</figcaption></figure><figure><img src="images/pos-console.jpg" alt=""><figcaption>POS 콘솔</figcaption></figure></div></div>
+
+<section class="band" id="flow"><div class="wrap">
+  <div class="eyebrow">01 · Scope</div>
+  <h2>기획부터 운영까지 한 사람이 끝까지</h2>
+  <p class="lead" style="margin-bottom:24px">기능 하나를 맡으면 기획서와 화면 설계에서 시작해 서버와 화면을 만들고, 배포한 뒤의 장애 대응과 운영 데이터 보정까지 직접 챙깁니다.</p>
+  <div class="flow">
+    <div class="panel"><strong>기획</strong><ul><li>구독 서비스, 영화제 셀프 빌더 서비스 기획</li><li>관리자 화면과 운영 정책 정의</li></ul></div>
+    <div class="panel"><strong>설계</strong><ul><li>도메인과 DB 스키마 설계</li><li>결제·환불·정산 프로세스 설계</li></ul></div>
+    <div class="panel"><strong>개발</strong><ul><li>서버 Java·Vert.x, 웹 Vue, 앱 Flutter</li><li>재단 사이트 Next.js, 외부 결제·지갑 연동</li></ul></div>
+    <div class="panel"><strong>운영</strong><ul><li>서버 배포, 앱스토어·구글 플레이 출시</li><li>장애 대응, 성능 개선</li><li>보안 감시, 배치 데몬 관리, 운영 데이터 보정</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="career"><div class="wrap">
+  <div class="eyebrow">02 · Career</div>
+  <h2>개발 경력</h2>
+  <div class="rows">
+    <div class="row"><b>판도라티비</b><div class="track"><span class="now" style="left:65.2%;width:34.8%">2022~</span></div></div>
+    <div class="row"><b>아이네크</b><div class="track"><span class="dev" style="left:22%;width:43.2%">2017–2022</span></div></div>
+    <div class="row"><b>지인소프트</b><div class="track"><span class="dev" style="left:3.8%;width:18.2%">2015–17</span></div></div>
+  </div>
+  <div class="axis"><span></span><div><span>2015</span><span>2020</span><span>현재</span></div></div>
+
+  <div class="job panel" style="margin-top:36px">
+    <div>
+      <div class="when">2022.03 ~ 현재</div>
+      <h3>판도라티비</h3>
+      <div class="pos">무비블록 프로젝트 리더</div>
+      <p class="small">블록체인 기반 글로벌 단편영화 플랫폼. 팀 운영, 서비스 기획·설계, 신규 기술 도입, 서버·웹 개발을 함께 맡고 있습니다.</p>
+    </div>
+    <div class="groups">
+      <div><h4>영화제·콘텐츠</h4><ul>
+        <li>광화문국제단편영화제(GISFF) 출품·심사·수상 시스템 구축</li>
+        <li>오픈영화제 구축, 주최자가 직접 만드는 영화제 셀프 빌더로 전면 개편</li>
+        <li>콘테스트, 뉴스 수집 서비스, 커뮤니티, 통합검색</li>
+      </ul></div>
+      <div><h4>결제·구독·정산</h4><ul>
+        <li>구독 서비스 신규 구축: 구글·애플 인앱, 웹 정기결제, 환불, 창작자 정산</li>
+        <li>결제 수단별 매출을 모은 통합 매출 원장</li>
+        <li>팝콘(포인트)·쿠폰·패스·멤버십 서비스 구축과 개편</li>
+      </ul></div>
+      <div><h4>모바일 앱</h4><ul>
+        <li>Flutter 무비블록 앱 개발 (iOS·Android)</li>
+        <li>앱스토어·구글 플레이 빌드, 서명, 스토어 배포</li>
+        <li>인앱 구독 결제, 푸시 알림, 앱 캡처·녹화 방지 연동</li>
+      </ul></div>
+      <div><h4>NFT</h4><ul>
+        <li>MBL1155(ERC-1155) 컨트랙트 작성·배포: Solidity, Hardhat, Polygon</li>
+        <li>NFT 패스 발행·전송 자동화, 보상 소급 지급, 컨트랙트 거래 로그 수집</li>
+        <li>MBL-i 펀딩, NFT 이벤트(디지털 머치), MetaMask 연동</li>
+      </ul></div>
+      <div><h4>MBL 토큰</h4><ul>
+        <li>Ontology 기반 MBL 송금 내부화, 출금과 창작수익 MBL 전환, 대량 일괄 전송</li>
+        <li>거래소 7곳과 CoinMarketCap 시세·거래량 수집기, MBL 거래 원장 수집</li>
+        <li>재단 사이트 지갑 연결, DAO 투표와 보상 지급, MBL 보유자 구독</li>
+      </ul></div>
+      <div><h4>AI·운영</h4><ul>
+        <li>Gemini 기반 다국어 번역, 스틸컷·홍보 쇼츠 자동 생성</li>
+        <li>AI 기반 위협 탐지와 서비스 보안 강화</li>
+        <li>장애 대응, 성능 개선, 배치 데몬 관리 시스템 구축</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="job panel">
+    <div>
+      <div class="when">2017.06 ~ 2022.03 · 4년 10개월</div>
+      <h3>아이네크</h3>
+      <div class="pos">TPC Part R&amp;I Team 과장 · 파트장</div>
+      <p class="small">전자도서관 통합 시스템(SOLARS, PYXIS, UMOBILE 등). 국립중앙도서관, 정부 부처, 대학, 기업 등 100여 곳에 납품했습니다.</p>
+    </div>
+    <div class="groups">
+      <div><h4>도서관 통합 관리</h4><ul>
+        <li>수서·대출·이용자·검색·통계 관리 API와 SPA</li>
+        <li>좌석·공간 예약, 출입통제 연계 시설 관리</li>
+        <li>각종 DBMS 간 마이그레이션, 인·학사 시스템 연동</li>
+      </ul></div>
+      <div><h4>모바일·연계</h4><ul>
+        <li>Web·iOS·Android·키오스크 이용자 서비스, 하이브리드 앱</li>
+        <li>결제·SSO 모듈 연계, FCM 푸시 상용화</li>
+        <li>NFC/RFID 모바일 도서 대출, Docker·Jenkins 자동 빌드</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="job panel">
+    <div>
+      <div class="when">2015.06 ~ 2017.05 · 2년</div>
+      <h3>지인소프트</h3>
+      <div class="pos">연구소 대리</div>
+      <p class="small">공공·금융기관의 PC 보안 관리 포털을 설계하고 개발했습니다.</p>
+    </div>
+    <div class="groups">
+      <div><h4>관세청 PC보안지수화 관리 포털</h4><ul>
+        <li>설계와 PL, 전체의 90% 개발</li>
+        <li>여러 보안 시스템의 취약성을 하나의 지수로 통합</li>
+        <li>Splunk 연계, 통합 대시보드</li>
+      </ul></div>
+      <div><h4>그 밖의 보안 포털</h4><ul>
+        <li>새마을금고 PC보안지수화 포털 (PL, 90% 개발)</li>
+        <li>한국증권금융, 대우증권, 국방과학연구소 보안 관리 시스템</li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="sites"><div class="wrap">
+  <div class="eyebrow">03 · Works</div>
+  <h2>작업한 사이트</h2>
+  <div class="cards">
+    <article class="panel">
+      <figure class="shot" style="--a:#990f3d;--b:#0d7680">
+        <div class="bar"><i></i><i></i><i></i><em>www.moviebloc.com</em></div>
+        <div class="mock"><div class="top"></div><div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>images/moviebloc.jpg</p></div>
+        <img data-shot src="images/moviebloc.jpg" alt="무비블록 홈 화면">
+      </figure>
+      <h3>무비블록</h3>
+      <span class="tag">2022 ~ 현재 · 서버·웹·앱 개발 총괄</span>
+      <p>블록체인 기반 글로벌 단편영화 스트리밍 플랫폼. 구독, 결제, 영화제, NFT까지 서비스 대부분의 서버와 웹·앱 화면을 만들었습니다.</p>
+      <a class="go" href="https://www.moviebloc.com/" target="_blank" rel="noopener">moviebloc.com 열기</a>
+    </article>
+    <article class="panel">
+      <figure class="shot" style="--a:#0d7680;--b:#1a1817">
+        <div class="bar"><i></i><i></i><i></i><em>moviebloc.io</em></div>
+        <div class="mock"><div class="top"></div><div class="grid"><span></span><span></span><span></span><span></span><span></span></div><p>images/moviebloc-io.jpg</p></div>
+        <img data-shot src="images/moviebloc-io.jpg" alt="무비블록 재단 사이트 화면">
+      </figure>
+      <h3>무비블록 재단 사이트</h3>
+      <span class="tag">2026 ~ 현재 · 설계·개발·배포</span>
+      <p>MBL 발행 정보와 재단 지갑을 공개하는 사이트. 지갑 연결, DAO 투표와 보상 지급, 공지 메일까지 Next.js로 만들었습니다.</p>
+      <a class="go" href="https://moviebloc.io/" target="_blank" rel="noopener">moviebloc.io 열기</a>
+    </article>
+    <article class="panel">
+      <figure class="shot" style="--a:#e5668f;--b:#990f3d">
+        <div class="bar"><i></i><i></i><i></i><em>www.moviebloc.com · 영화제</em></div>
+        <div class="mock"><div class="top"></div><div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>images/festival.jpg</p></div>
+        <img data-shot src="images/festival.jpg" alt="무비블록 영화제 페이지 화면">
+      </figure>
+      <h3>무비블록 영화제</h3>
+      <span class="tag">2022 ~ 현재 · 기획·설계·개발</span>
+      <p>광화문국제단편영화제에서 시작해, 주최자가 영화제 페이지를 직접 만들고 출품작을 검수하는 셀프 빌더로 개편했습니다.</p>
+      <a class="go" href="https://www.moviebloc.com/" target="_blank" rel="noopener">영화제 페이지 열기</a>
+    </article>
+    <article class="panel">
+      <figure class="shot" style="--a:#0d7680;--b:#d9d2c5">
+        <div class="bar"><i></i><i></i><i></i><em>ulibrary.inek.kr</em></div>
+        <div class="mock"><div class="top"></div><div class="grid"><span></span><span></span><span></span><span></span><span></span></div><p>images/ulibrary.jpg</p></div>
+        <img data-shot src="images/ulibrary.jpg" alt="전자도서관 통합 시스템 화면">
+      </figure>
+      <h3>전자도서관 통합 시스템</h3>
+      <span class="tag">2017 ~ 2022 · 파트장</span>
+      <p>도서관 업무 전반을 관리하는 솔루션. 이용자 웹·앱과 시설 관리까지 100여 개 도서관에 납품했습니다.</p>
+      <a class="go" href="http://ulibrary.inek.kr/" target="_blank" rel="noopener">ulibrary.inek.kr 열기</a>
+    </article>
+  </div>
+  <div class="list">
+    <div class="panel"><span>2026</span><h4>구독 서비스</h4><p>구글·애플 인앱 결제 검증, 웹 정기결제, 청약철회 환불, 창작자 정산까지 처음부터 만들었습니다.</p></div>
+    <div class="panel"><span>2026</span><h4>통합 매출 원장</h4><p>결제 수단마다 흩어진 매출을 한 원장으로 모아 정산과 통계의 기준을 하나로 맞췄습니다.</p></div>
+    <div class="panel"><span>2026</span><h4>업로드 운영 자동화</h4><p>영상에서 스틸컷 후보를 뽑아 AI로 고르고, 홍보용 쇼츠 구간과 문구를 AI가 정하게 했습니다.</p></div>
+    <div class="panel"><span>2026</span><h4>AI 위협 탐지</h4><p>API 접근 기록을 매일 집계하고 LLM이 위협 여부를 판정해 Slack으로 알립니다.</p></div>
+    <div class="panel"><span>2024 ~ 2026</span><h4>NFT</h4><p>MBL1155 컨트랙트를 Polygon에 배포하고, NFT 패스 발행·전송과 보상 지급을 자동화했습니다.</p></div>
+    <div class="panel"><span>2023 ~ 2026</span><h4>MBL 토큰</h4><p>MBL 송금·출금·전환을 서버 안으로 들이고, 거래소 시세와 거래 원장을 모으는 수집기를 만들었습니다.</p></div>
+    <div class="panel"><span>2022 ~ 2026</span><h4>무비블록 앱</h4><p>Flutter로 iOS·Android 앱을 만들고, 빌드와 서명부터 앱스토어·구글 플레이 배포까지 맡았습니다.</p></div>
+    <div class="panel"><span>2022 ~ 2026</span><h4>포인트·쿠폰·패스</h4><p>팝콘(포인트) 결제 개편, 쿠폰 자동 발급, 영화제 패스와 오프라인 혜택 캠페인.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="before"><div class="wrap">
+  <div class="eyebrow">04 · Before</div>
+  <h2>이전 프로젝트</h2>
+  <div class="olds">
+    <article class="panel">
+      <figure class="shot"><div class="bar"><i></i><i></i><i></i><em>관세청 보안포털 시스템</em></div><img data-shot src="images/customs-portal.jpg" alt="관세청 PC보안지수화 관리 포털 대시보드"></figure>
+      <h3>관세청 PC보안지수화 관리 포털</h3>
+      <p>지인소프트 · 2015~2017 · 설계와 PL, 90% 개발. 여러 보안 시스템의 점수를 하나의 지수와 대시보드로 묶었습니다.</p>
+    </article>
+    <article class="panel">
+      <figure class="shot"><div class="bar"><i></i><i></i><i></i><em>ICE Management Console</em></div><img data-shot src="images/ice-dashboard.jpg" alt="ICE Management Console 대시보드"></figure>
+      <h3>ICE Management Console</h3>
+      <p>지인소프트 · PC와 브라우저 취약점 점검, 안전조치 정책을 관리하는 콘솔. 50% 개발.</p>
+    </article>
+    <article class="panel">
+      <figure class="shot"><div class="bar"><i></i><i></i><i></i><em>POS 통합 관리 콘솔</em></div><img data-shot src="images/pos-console.jpg" alt="POS 통합 관리 콘솔 메인 메뉴"></figure>
+      <h3>POS 통합 관리 콘솔</h3>
+      <p>POS와 웹 관리 시스템을 실시간으로 잇고, 매출·수발주·회원 포인트를 관리합니다.</p>
+    </article>
+  </div>
+  <p class="pre">이 밖에 정기점검 관리 시스템, 외주용역 보안 관리 시스템, 웹 데이터 스토리지, 인트라넷 등을 만들었습니다.</p>
+</div></section>
+
+<section class="band" id="ai"><div class="wrap">
+  <div class="eyebrow">05 · AI Workflow</div>
+  <h2>AI와 함께 개발하는 방식</h2>
+  <div class="steps">
+    <div class="panel"><strong>규칙을 먼저 문서로</strong>프로젝트 구조, 보안 규칙, 빌드 방법을 저장소 문서로 정리해 AI가 같은 기준으로 일하게 합니다.</div>
+    <div class="panel"><strong>초안은 AI가 빠르게</strong>Claude Code가 코드를 쓰고, 저는 설계와 판단에 시간을 씁니다.</div>
+    <div class="panel"><strong>검증은 직접</strong>코드를 리뷰하고, 단위 테스트를 함께 쓰고, API·DB 문서를 같은 작업에서 고칩니다.</div>
+  </div>
+  <div class="ai-stat panel">
+    <div><span class="big grad">338건</span><p class="small">무비블록 서버 단위 테스트 (2026년 12월 기준)</p></div>
+    <p>AI는 그럴듯하지만 틀린 코드를 자주 내놓습니다. 그걸 알아보는 눈은 오랫동안 직접 코드를 짜고 고쳐 본 경험에서 나온다고 생각합니다.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="panel">
+    <h3>주로 쓰는 기술</h3>
+    <div class="chips"><span>Java</span><span>Vert.x</span><span>Spring</span><span>Apache Ignite</span><span>MongoDB</span><span>MariaDB</span><span>Vue.js</span><span>Flutter</span><span>Next.js</span><span>Solidity</span><span>Web3</span><span>TypeScript</span><span>AWS</span><span>Claude Code</span><span>Gemini API</span></div>
+  </div>
+  <div class="panel">
+    <h3>학력·어학</h3>
+    <p style="margin-top:8px">한양사이버대학교 응용소프트웨어 졸업 (2024)<br>중국어 HSK 11급, 비즈니스 회화</p>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div>
+    <div class="eyebrow">06 · Contact</div>
+    <h2 class="grad">함께 일해요</h2>
+    <p><a class="mail" href="mailto:rang2161@gmail.com">rang2161@gmail.com</a></p>
+  </div>
+  <p class="small">이 사이트는 Claude Code로 만들고 Vercel에 올렸습니다.</p>
+</div></footer>
+
+<script>
+{
+  for (const img of document.querySelectorAll('img[data-shot]')) {
+    const drop = () => img.remove();
+    img.addEventListener('error', drop);
+    if (img.complete && !img.naturalWidth) drop();
+  }
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: .15 });
+  for (const el of document.querySelectorAll('.band h2, .band .eyebrow, .panel, .rows, .axis, .pre')) { if (!el.closest('.rows')) el.classList.add('reveal'); io.observe(el); }
+  document.querySelectorAll('.rows').forEach(r => r.classList.remove('reveal'));
+  for (const p of document.querySelectorAll('.panel')) p.addEventListener('pointermove', e => { const r = p.getBoundingClientRect(); p.style.setProperty('--mx', e.clientX - r.left + 'px'); p.style.setProperty('--my', e.clientY - r.top + 'px'); });
+  const links = [...document.querySelectorAll('nav a')];
+  const so = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id], footer[id]').forEach(x => so.observe(x));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const el of document.querySelectorAll('[data-n]')) {
+      const n = +el.dataset.n, suf = el.dataset.s, t0 = performance.now();
+      const step = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(n * (1 - (1 - k) ** 3)) + suf; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+  }
+}
+</script>
+</body>
+</html>
